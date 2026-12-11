@@ -3,18 +3,20 @@ import seaborn as sns
 import matplotlib.pyplot as plt
 
 
+# Columns that duplicate another stat (correlation >= 0.999 in the data) are left out:
+# receiving_yards, yptarget, rec_adot, ayptarget, rec_td_pct, rush_snaps_pct, offense_td,
+# defense_td, total_def_points, extra_point, field_goal, two_point_conversion.
 stat_cols = [
     'shotgun', 'no_huddle', 'qb_dropback', 'qb_scramble', 'pass_attempts',
-    'complete_pass', 'incomplete_pass', 'passing_yards', 'receiving_yards',
+    'complete_pass', 'incomplete_pass', 'passing_yards',
     'yards_after_catch', 'rush_attempts', 'rushing_yards', 'tackled_for_loss',
     'first_down_pass', 'first_down_rush', 'third_down_converted', 'third_down_failed',
     'fourth_down_converted', 'fourth_down_failed', 'rush_touchdown', 'pass_touchdown',
     'safety', 'interception', 'air_yards', 'team_offense_yards', 'team_offense_snaps',
-    'pass_snaps_pct', 'rush_snaps_pct', 'offense_td_points', 'defense_td_points',
+    'pass_snaps_pct', 'offense_td_points', 'defense_td_points',
     'extra_point_points', 'field_goal_points', 'two_point_conv_points',
-    'total_off_points', 'total_def_points', 'offense_td', 'defense_td', 'extra_point',
-    'field_goal', 'two_point_conversion', 'yps', 'pass_adot', 'rec_adot', 'comp_pct',
-    'int_pct', 'pass_td_pct', 'ypa', 'rec_td_pct', 'yptarget', 'ayptarget', 'ypr',
+    'total_off_points', 'yps', 'pass_adot', 'comp_pct',
+    'int_pct', 'pass_td_pct', 'ypa', 'ypr',
     'rush_td_pct', 'ypc', 'touches', 'total_tds', 'td_pct', 'total_yards', 'yptouch',
 ]
 
@@ -25,16 +27,14 @@ def create_initial_offensive_df(csv_fil):
     Calculate whether each game resulted in a win (see if the team’s win total went up after that game)
     Drop the small number of tie games (26 out of 7326)
     '''
-    file = pd.read_csv('data/weekly_team_stats_offense.csv')
-    df = pd.DataFrame(file)
+    df = pd.read_csv(csv_fil)
     df = df[df['season_type'] == 'REG']
     df = df.sort_values(['team', 'season', 'week']).reset_index(drop=True)
     grp = df.groupby(['team', 'season'])
     win_diff = df['wins'] - grp['wins'].shift(1).fillna(0)
-    loss_diff = df['losses'] - grp['losses'].shift(1).fillna(0)
     tie_diff = df['ties'] - grp['ties'].shift(1).fillna(0)
     df['won'] = win_diff.astype(int)
-    df = df[tie_diff == 0]
+    df = df[tie_diff == 0].copy()
     return df
 
 
