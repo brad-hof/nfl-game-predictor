@@ -83,10 +83,10 @@ The model produced **~57% walk-forward accuracy** and a **~0.60 ROC-AUC** (2015â
 
 The model beats coin-flip and home-field picks but not simply picking the team with the better record, even though entering win percentage is one of its features. The takeaway is that one team's recent offensive box-score stats carry real but limited signal, and most of it is already reflected in the win-loss record. Beating that baseline would likely require matchup context (opponent stats, home/away), as noted under Limitations & Improvements.
 
-<img width="836" height="400" alt="Screenshot 2026-08-07 at 12 11 03â€¯PM" src="https://github.com/user-attachments/assets/80668ee9-6cef-40a5-a618-886a76131e60" />
+<img width="1316" height="584" alt="results" src="https://github.com/user-attachments/assets/0ffa3800-c307-438f-abd2-d4b5acb8176f" />
 
 Top features shown below:
-<img width="900" height="800" alt="Figure_1" src="https://github.com/user-attachments/assets/8bfe8594-f8dd-40de-bdfb-ad9f0b8598d9" />
+<img width="893" height="795" alt="features" src="https://github.com/user-attachments/assets/66ebbc94-436a-47fb-adb2-fdbcdf66e71d" />
 
 
 ## Limitations & Improvements
